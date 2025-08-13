@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  url-shortener:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      BASE_URL: "http://localhost:3000"
+      BLOCK_PRIVATE_NETWORKS: "true"
+      # ALLOWED_HOSTS: "example.com,example.org"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
